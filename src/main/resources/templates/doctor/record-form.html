@@ -1,1 +1,51 @@
-<!doctype html><html lang="ru" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head('Результаты приёма')}"></head><body><header th:replace="~{fragments/layout :: nav}"></header><main class="container py-4"><div class="page-heading"><p class="eyebrow">DENTAL CLINIC · ИНФОРМАЦИОННАЯ СИСТЕМА</p><h1>Результаты приёма</h1></div><div th:replace="~{fragments/layout :: messages}"></div><section class="form-card"><p th:text="${appointment.patient.fullName}+' · '+${appointment.schedule.date}+' '+${appointment.schedule.startTime}"></p><form th:action="@{/doctor/appointments/{id}/complete(id=${appointment.id})}" method="post"><div class="mb-3"><label class="form-label" for="diagnosis">Диагноз</label><textarea class="form-control" rows="3" required maxlength="10000" id="diagnosis" name="diagnosis"></textarea></div><div class="mb-3"><label class="form-label" for="treatment">Проведённое лечение</label><textarea class="form-control" rows="3" required maxlength="10000" id="treatment" name="treatment"></textarea></div><div class="mb-3"><label class="form-label" for="recommendations">Рекомендации</label><textarea class="form-control" rows="3" required maxlength="10000" id="recommendations" name="recommendations"></textarea></div><p class="text-secondary">После сохранения приём будет завершён.</p><button class="btn btn-primary">Сохранить и завершить приём</button><a class="btn btn-link" href="/appointments">Назад</a></form></section></main><footer class="container py-4 text-secondary small">Учебная информационно-справочная система стоматологической клиники</footer><script src="/js/app.js"></script></body></html>
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragments/layout :: head('Результаты приёма')}">
+    </head>
+    <body>
+        <header th:replace="~{fragments/layout :: nav}">
+        </header>
+        <main class="container py-4">
+            <div class="page-heading">
+                <p class="eyebrow">
+                    DENTAL CLINIC · ИНФОРМАЦИОННАЯ СИСТЕМА
+                </p>
+                <h1>
+                    Результаты приёма
+                </h1>
+            </div>
+            <div th:replace="~{fragments/layout :: messages}">
+            </div>
+            <section class="form-card">
+                <p th:text="${appointment.patient.fullName}+' · '+${appointment.schedule.date}+' '+${appointment.schedule.startTime}">
+                </p>
+                <form th:action="@{/doctor/appointments/{id}/complete(id=${appointment.id})}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label" for="diagnosis">Диагноз</label>
+                        <textarea class="form-control" rows="3" required maxlength="10000" id="diagnosis" name="diagnosis">
+                        </textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="treatment">Проведённое лечение</label>
+                        <textarea class="form-control" rows="3" required maxlength="10000" id="treatment" name="treatment">
+                        </textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="recommendations">Рекомендации</label>
+                        <textarea class="form-control" rows="3" required maxlength="10000" id="recommendations" name="recommendations">
+                        </textarea>
+                    </div>
+                    <p class="text-secondary">
+                        После сохранения приём будет завершён.
+                    </p>
+                    <button class="btn btn-primary">Сохранить и завершить приём</button><a class="btn btn-link" href="/appointments">Назад</a>
+                </form>
+            </section>
+        </main>
+        <footer class="container py-4 text-secondary small">
+            Учебная информационно-справочная система стоматологической клиники
+        </footer>
+        <script src="/js/app.js">
+        </script>
+    </body>
+</html>

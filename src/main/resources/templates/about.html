@@ -1,45 +1,87 @@
 <!doctype html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Об авторе')}">
-</head>
-<body>
-<header th:replace="~{fragments/layout :: nav}">
-</header>
-<main class="container py-4">
-<div class="page-heading">
-<p class="eyebrow">DENTAL CLINIC · ИНФОРМАЦИОННАЯ СИСТЕМА</p>
-<h1>Об авторе</h1>
-</div>
-<div th:replace="~{fragments/layout :: messages}">
-</div>
-<section class="form-card">
-<h2>Алексеев Михаил Сергеевич</h2>
-<p>Курс: 3. Группа: ТРПО24-1.</p>
-<p>Финансовый университет при Правительстве Российской Федерации</p>
-<dl>
-<dt>Дисциплина</dt>
-<dd>Современные технологии программирования</dd>
-<dt>Тема курсовой работы</dt>
-<dd>Информационно-справочная система стоматологической клиники</dd>
-<dt>Научный руководитель</dt>
-<dd>Цыренов Доржо Гунденович</dd>
-<dt>Технологии</dt>
-<dd>Java 21, Spring Boot 3.4, Spring MVC, Spring Security, BCrypt, Spring Data JPA, Hibernate, PostgreSQL, Thymeleaf, HTML, CSS, JavaScript, Bootstrap 5, Maven.</dd>
-<dt>Опыт работы с технологиями</dt>
-<dd>В процессе обучения в университете получил опыт работы с Java, SQL, HTML, CSS и JavaScript. При выполнении курсовой работы углубил знания в области веб-разработки, изучил особенности работы со Spring Boot, Hibernate, Thymeleaf и PostgreSQL, а также принципы построения клиент-серверных приложений и разграничения прав доступа пользователей.</dd>
-<dt>Контактные данные</dt>
-<dd>
-<a href="mailto:242116@edu.fa.ru">242116@edu.fa.ru</a>
-</dd>
-<dt>Дата начала работы</dt>
-<dd>11.11.2026</dd>
-<dt>Планируемая дата завершения работы</dt>
-<dd>16.12.2026</dd>
-</dl>
-</section>
-</main>
-<footer class="container py-4 text-secondary small">Учебная информационно-справочная система стоматологической клиники</footer>
-<script src="/js/app.js">
-</script>
-</body>
+    <head th:replace="~{fragments/layout :: head('Об авторе')}">
+    </head>
+    <body>
+        <header th:replace="~{fragments/layout :: nav}">
+        </header>
+        <main class="container py-4">
+            <div class="page-heading">
+                <p class="eyebrow">
+                    DENTAL CLINIC · ИНФОРМАЦИОННАЯ СИСТЕМА
+                </p>
+                <h1>
+                    Об авторе
+                </h1>
+            </div>
+            <div th:replace="~{fragments/layout :: messages}">
+            </div>
+            <section class="form-card">
+                <h2>
+                    Алексеев Михаил Сергеевич
+                </h2>
+                <p>
+                    Курс: 3. Группа: ТРПО24-1.
+                </p>
+                <p>
+                    Финансовый университет при Правительстве Российской Федерации
+                </p>
+                <dl>
+                    <dt>
+                        Дисциплина
+                    </dt>
+                    <dd>
+                        Современные технологии программирования
+                    </dd>
+                    <dt>
+                        Тема курсовой работы
+                    </dt>
+                    <dd>
+                        Информационно-справочная система стоматологической клиники
+                    </dd>
+                    <dt>
+                        Научный руководитель
+                    </dt>
+                    <dd>
+                        Цыренов Доржо Гунденович
+                    </dd>
+                    <dt>
+                        Технологии
+                    </dt>
+                    <dd>
+                        Java 21, Spring Boot 3.4, Spring MVC, Spring Security, BCrypt, Spring Data JPA, Hibernate, PostgreSQL, Thymeleaf, HTML, CSS, JavaScript, Bootstrap 5, Maven.
+                    </dd>
+                    <dt>
+                        Опыт работы с технологиями
+                    </dt>
+                    <dd>
+                        В процессе обучения в университете получил опыт работы с Java, SQL, HTML, CSS и JavaScript. При выполнении курсовой работы углубил знания в области веб-разработки, изучил особенности работы со Spring Boot, Hibernate, Thymeleaf и PostgreSQL, а также принципы построения клиент-серверных приложений и разграничения прав доступа пользователей.
+                    </dd>
+                    <dt>
+                        Контактные данные
+                    </dt>
+                    <dd>
+                        <a href="mailto:242116@edu.fa.ru">242116@edu.fa.ru</a>
+                    </dd>
+                    <dt>
+                        Дата начала работы
+                    </dt>
+                    <dd>
+                        11.11.2026
+                    </dd>
+                    <dt>
+                        Планируемая дата завершения работы
+                    </dt>
+                    <dd>
+                        16.12.2026
+                    </dd>
+                </dl>
+            </section>
+        </main>
+        <footer class="container py-4 text-secondary small">
+            Учебная информационно-справочная система стоматологической клиники
+        </footer>
+        <script src="/js/app.js">
+        </script>
+    </body>
 </html>

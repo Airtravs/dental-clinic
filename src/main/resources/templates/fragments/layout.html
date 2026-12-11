@@ -1,7 +1,62 @@
-<!doctype html><html lang="ru" xmlns:th="http://www.thymeleaf.org"><head th:fragment="head(title)"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${title}+' · Dental Clinic'"></title><link rel="stylesheet" href="/css/bootstrap.min.css"><link rel="stylesheet" href="/css/style.css"></head><body>
-<header th:fragment="nav" class="topbar"><div class="container"><div class="brand-row"><a class="brand" href="/">Dental<span>Clinic</span><small>Стоматологическая клиника</small></a><div th:if="${current != null}" class="account"><span th:text="${current.fullName}"></span><form th:action="@{/logout}" method="post"><button class="btn btn-outline-secondary btn-sm">Выйти</button></form></div></div>
-<nav th:if="${current != null}" class="menu" aria-label="Главное меню"><a href="/doctors">Стоматологи</a><th:block th:if="${current.role.name() == 'PATIENT'}"><a href="/schedule">Расписание</a><a href="/appointments">Мои записи</a><a href="/history">История лечения</a></th:block><th:block th:if="${current.role.name() == 'RECEPTIONIST'}"><a href="/reception/patients">Пациенты</a><a href="/schedule">Расписание</a><a href="/appointments">Записи на приём</a></th:block><th:block th:if="${current.role.name() == 'DOCTOR'}"><a href="/schedule">Моё расписание</a><a href="/appointments">Записи пациентов</a><a href="/doctor/patients">Мои пациенты</a><a href="/history">Медицинские карты</a></th:block><th:block th:if="${current.role.name() == 'ADMIN'}"><a href="/admin/users">Пользователи</a><a href="/admin/doctors">Управление врачами</a><a href="/admin/statistics">Статистика</a></th:block><a href="/profile">Личный профиль</a><a href="/about">Об авторе</a></nav></div></header>
-<div th:fragment="messages"><div th:if="${error != null}" class="alert alert-danger" role="alert" th:text="${error}"></div><div th:if="${success != null}" class="alert alert-success" role="status" th:text="${success}"></div></div>
-<select th:fragment="direction" name="dir" class="form-select"><option value="asc" th:selected="${param.dir == null or param.dir[0] == 'asc'}">По возрастанию</option><option value="desc" th:selected="${param.dir != null and param.dir[0] == 'desc'}">По убыванию</option></select>
-<select th:fragment="doctorFilter" name="doctorId" class="form-select"><option value="">Все стоматологи</option><option th:each="d:${doctors}" th:value="${d.id}" th:text="${d.user.fullName}" th:selected="${param.doctorId != null and param.doctorId[0] == d.id.toString()}"></option></select>
-</body></html>
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+    <head th:fragment="head(title)">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title th:text="${title}+' · Dental Clinic'"></title>
+        <link rel="stylesheet" href="/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <header th:fragment="nav" class="topbar">
+            <div class="container">
+                <div class="brand-row">
+                    <a class="brand" href="/">Dental<span>Clinic</span><small>Стоматологическая клиника</small></a>
+                    <div th:if="${current != null}" class="account">
+                        <span th:text="${current.fullName}"></span>
+                        <form th:action="@{/logout}" method="post">
+                            <button class="btn btn-outline-secondary btn-sm">Выйти</button>
+                        </form>
+                    </div>
+                </div>
+                <nav th:if="${current != null}" class="menu" aria-label="Главное меню">
+                    <a href="/doctors">Стоматологи</a>
+                    <th:block th:if="${current.role.name() == 'PATIENT'}">
+                        <a href="/schedule">Расписание</a><a href="/appointments">Мои записи</a><a href="/history">История лечения</a>
+                    </th:block>
+                    <th:block th:if="${current.role.name() == 'RECEPTIONIST'}">
+                        <a href="/reception/patients">Пациенты</a><a href="/schedule">Расписание</a><a href="/appointments">Записи на приём</a>
+                    </th:block>
+                    <th:block th:if="${current.role.name() == 'DOCTOR'}">
+                        <a href="/schedule">Моё расписание</a><a href="/appointments">Записи пациентов</a><a href="/doctor/patients">Мои пациенты</a><a href="/history">Медицинские карты</a>
+                    </th:block>
+                    <th:block th:if="${current.role.name() == 'ADMIN'}">
+                        <a href="/admin/users">Пользователи</a><a href="/admin/doctors">Управление врачами</a><a href="/admin/statistics">Статистика</a>
+                    </th:block>
+                    <a href="/profile">Личный профиль</a><a href="/about">Об авторе</a>
+                </nav>
+            </div>
+        </header>
+        <div th:fragment="messages">
+            <div th:if="${error != null}" class="alert alert-danger" role="alert" th:text="${error}">
+            </div>
+            <div th:if="${success != null}" class="alert alert-success" role="status" th:text="${success}">
+            </div>
+        </div>
+        <select th:fragment="direction" name="dir" class="form-select">
+            <option value="asc" th:selected="${param.dir == null or param.dir[0] == 'asc'}">
+                По возрастанию
+            </option>
+            <option value="desc" th:selected="${param.dir != null and param.dir[0] == 'desc'}">
+                По убыванию
+            </option>
+        </select>
+        <select th:fragment="doctorFilter" name="doctorId" class="form-select">
+            <option value="">
+                Все стоматологи
+            </option>
+            <option th:each="d:${doctors}" th:value="${d.id}" th:text="${d.user.fullName}" th:selected="${param.doctorId != null and param.doctorId[0] == d.id.toString()}">
+            </option>
+        </select>
+    </body>
+</html>

@@ -60,6 +60,9 @@ Java 21, Maven 3.9, Spring Boot 3.4.13, Spring MVC, Spring Security, BCrypt, Spr
 - `config`, `exception` — безопасность, начальное заполнение и обработка ошибок.
 - `src/main/resources/templates` — страницы Thymeleaf.
 - `src/main/resources/static` — Bootstrap, CSS и JavaScript.
-- `scripts` — вспомогательные скрипты для macOS/zsh. Универсальный запуск описан выше.
+- `scripts` — вспомогательные скрипты для macOS/zsh. Используют JDK из `JAVA_HOME`/`PATH`, Maven из `PATH`, PostgreSQL из `PG_BIN`/`PATH`; локальные инструменты рядом с проектом не требуются. Универсальный запуск описан выше.
+
+Для этих скриптов можно выполнить `./scripts/build.sh` и `./scripts/run.sh`.
+`./scripts/database.sh start` создаёт и запускает отдельный локальный кластер в `.local/postgres` на порту 5433; `./scripts/database.sh stop` останавливает его. Для уже работающего PostgreSQL используйте настройку `DB_URL` выше, без создания нового кластера.
 
 `.env`, локальная БД, файлы сборки, отчёты и инструменты разработки не входят в исходники.

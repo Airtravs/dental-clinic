@@ -1,1 +1,51 @@
-<!doctype html><html lang="ru" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head('Интервал расписания')}"></head><body><header th:replace="~{fragments/layout :: nav}"></header><main class="container py-4"><div class="page-heading"><p class="eyebrow">DENTAL CLINIC · ИНФОРМАЦИОННАЯ СИСТЕМА</p><h1>Интервал расписания</h1></div><div th:replace="~{fragments/layout :: messages}"></div><section class="form-card narrow"><form th:action="@{/reception/schedule/save}" method="post"><input type="hidden" name="id" th:value="${slot.id}"><div class="mb-3"><label class="form-label" for="doctorId">Стоматолог</label><select class="form-select" id="doctorId" name="doctorId" required><option th:each="d:${doctors}" th:value="${d.id}" th:text="${d.user.fullName}" th:selected="${slot.doctor != null and slot.doctor.id == d.id}"></option></select></div><div class="mb-3"><label class="form-label" for="date">Дата</label><input id="date" name="date" type="date" class="form-control" required th:value="${slot.date}" th:min="${#temporals.format(#temporals.createNow(),'yyyy-MM-dd')}"></div><div class="mb-3"><label class="form-label" for="startTime">Начало</label><input id="startTime" name="startTime" type="time" class="form-control" required th:value="${slot.startTime}"></div><div class="mb-3"><label class="form-label" for="endTime">Окончание</label><input id="endTime" name="endTime" type="time" class="form-control" required th:value="${slot.endTime}"></div><button class="btn btn-primary">Сохранить</button><a class="btn btn-link" href="/schedule">Назад</a></form></section></main><footer class="container py-4 text-secondary small">Учебная информационно-справочная система стоматологической клиники</footer><script src="/js/app.js"></script></body></html>
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragments/layout :: head('Интервал расписания')}">
+    </head>
+    <body>
+        <header th:replace="~{fragments/layout :: nav}">
+        </header>
+        <main class="container py-4">
+            <div class="page-heading">
+                <p class="eyebrow">
+                    DENTAL CLINIC · ИНФОРМАЦИОННАЯ СИСТЕМА
+                </p>
+                <h1>
+                    Интервал расписания
+                </h1>
+            </div>
+            <div th:replace="~{fragments/layout :: messages}">
+            </div>
+            <section class="form-card narrow">
+                <form th:action="@{/reception/schedule/save}" method="post">
+                    <input type="hidden" name="id" th:value="${slot.id}">
+                    <div class="mb-3">
+                        <label class="form-label" for="doctorId">Стоматолог</label>
+                        <select class="form-select" id="doctorId" name="doctorId" required>
+                            <option th:each="d:${doctors}" th:value="${d.id}" th:text="${d.user.fullName}" th:selected="${slot.doctor != null and slot.doctor.id == d.id}">
+                            </option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="date">Дата</label>
+                        <input id="date" name="date" type="date" class="form-control" required th:value="${slot.date}" th:min="${#temporals.format(#temporals.createNow(),'yyyy-MM-dd')}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="startTime">Начало</label>
+                        <input id="startTime" name="startTime" type="time" class="form-control" required th:value="${slot.startTime}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="endTime">Окончание</label>
+                        <input id="endTime" name="endTime" type="time" class="form-control" required th:value="${slot.endTime}">
+                    </div>
+                    <button class="btn btn-primary">Сохранить</button><a class="btn btn-link" href="/schedule">Назад</a>
+                </form>
+            </section>
+        </main>
+        <footer class="container py-4 text-secondary small">
+            Учебная информационно-справочная система стоматологической клиники
+        </footer>
+        <script src="/js/app.js">
+        </script>
+    </body>
+</html>
