@@ -1,0 +1,15 @@
+target/
+.local/
+work/
+outputs/
+.idea/
+.vscode/
+*.iml
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+*.zip
+.DS_Store
+__pycache__/
